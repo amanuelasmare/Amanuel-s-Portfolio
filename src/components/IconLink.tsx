@@ -5,16 +5,18 @@ type IconLinkProps = {
   href: string;
   children: ReactNode;
   external?: boolean;
+  ariaLabel?: string;
   className?: string;
 };
 
-export default function IconLink({ href, children, external = false, className }: IconLinkProps) {
+export default function IconLink({ href, children, external = false, ariaLabel, className }: IconLinkProps) {
   const classes = [styles.link, className].filter(Boolean).join(' ');
 
   return (
     <a
       className={classes}
       href={href}
+      aria-label={ariaLabel}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
     >

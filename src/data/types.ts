@@ -16,7 +16,7 @@ export interface Profile {
   links: Link[];
   email: null;
   cvUrl: null;
-  portraitUrl: null;
+  portraitUrl: string | null;
 }
 
 export interface ExperienceDates {

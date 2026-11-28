@@ -15,6 +15,11 @@ const allowlist = new Set([
   'GitHub',
   'LinkedIn',
   'session.log',
+  'identity.sh',
+  '$ whoami',
+  '$ role',
+  '$ location',
+  '$ stack',
 ]);
 
 const enKeys = Object.keys(en).sort();

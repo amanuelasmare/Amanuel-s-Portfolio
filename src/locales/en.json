@@ -11,6 +11,8 @@
   "nav.projects": "Projects",
   "nav.contact": "Contact",
   "nav.skipToContent": "Skip to content",
+  "nav.menu": "Menu",
+  "nav.closeMenu": "Close menu",
 
   "profile.location": "Addis Ababa, Ethiopia",
   "profile.role.fullStack": "Full Stack Developer",
@@ -21,6 +23,15 @@
   "hero.cta.projects": "View projects",
   "hero.cta.contact": "Get in touch",
   "hero.locationLabel": "Based in",
+  "hero.cta.contactMe": "Contact Me",
+  "hero.visual.title": "identity.sh",
+  "hero.terminal.whoami": "$ whoami",
+  "hero.terminal.role": "$ role",
+  "hero.terminal.location": "$ location",
+  "hero.terminal.stack": "$ stack",
+  "hero.stack.title": "Core stack",
+  "hero.portrait.alt": "Portrait of Amanuel Asmare Tegegne",
+  "hero.portrait.abstract": "Abstract technical visual",
 
   "section.about.eyebrow": "01 / PROFILE",
   "section.about.title": "About me",
@@ -37,6 +48,7 @@
   "section.contact.eyebrow": "07 / CONNECT",
   "section.contact.title": "Contact",
 
+  "about.panel.title": "Explore",
   "about.intro": "I am a Computer Science graduate and IT professional focused on building practical software solutions. My background in IT teaching and network administration combines software development knowledge, technical problem-solving and hands-on IT experience.",
   "about.theme.computerScience.title": "Computer Science and software development",
   "about.theme.computerScience.text": "I studied Computer Science at Kotebe University of Education and graduated in July 2024. I build with HTML, CSS, JavaScript, React, Node.js, Express.js and SQL, and use Git for version control.",

@@ -11,6 +11,8 @@
   "nav.projects": "ፕሮጀክቶች",
   "nav.contact": "ግንኙነት",
   "nav.skipToContent": "ወደ ዋናው ይዘት ይሂዱ",
+  "nav.menu": "ምናሌ",
+  "nav.closeMenu": "ምናሌ ዝጋ",
 
   "profile.location": "Addis Ababa, Ethiopia",
   "profile.role.fullStack": "የፉል ስታክ ገንቢ",
@@ -21,6 +23,15 @@
   "hero.cta.projects": "ፕሮጀክቶችን ይመልከቱ",
   "hero.cta.contact": "ያነጋግሩኝ",
   "hero.locationLabel": "የሚገኘው",
+  "hero.cta.contactMe": "እኔን ያነጋግሩኝ",
+  "hero.visual.title": "identity.sh",
+  "hero.terminal.whoami": "$ whoami",
+  "hero.terminal.role": "$ role",
+  "hero.terminal.location": "$ location",
+  "hero.terminal.stack": "$ stack",
+  "hero.stack.title": "ዋና ቴክኖሎጂዎች",
+  "hero.portrait.alt": "የ Amanuel Asmare Tegegne ፎቶ",
+  "hero.portrait.abstract": "ረቂቅ ቴክኒካዊ ምስል",
 
   "section.about.eyebrow": "01 / መገለጫ",
   "section.about.title": "ስለ እኔ",
@@ -37,6 +48,7 @@
   "section.contact.eyebrow": "07 / ግንኙነት",
   "section.contact.title": "ግንኙነት",
 
+  "about.panel.title": "ያስሱ",
   "about.intro": "እኔ የኮምፒውተር ሳይንስ ተመራቂና ተግባራዊ የሶፍትዌር መፍትሄዎችን ለመገንባት የሚተኩር የአይቲ ባለሙያ ነኝ። በአይቲ ማስተማርና በኔትወርክ አስተዳደር ያለኝ ዳራ የሶፍትዌር ልማት እውቀትን፣ ቴክኒካዊ ችግር መፍታትንና ተግባራዊ የአይቲ ልምድን ያጣምራል።",
   "about.theme.computerScience.title": "የኮምፒውተር ሳይንስና የሶፍትዌር ልማት",
   "about.theme.computerScience.text": "በ Kotebe University of Education የኮምፒውተር ሳይንስ ተምሬ በጁላይ 2024 ተመርቄያለሁ። HTML፣ CSS፣ JavaScript፣ React፣ Node.js፣ Express.js እና SQL በመጠቀም ሶፍትዌር ለመገንባት፣ Git ደግሞ የስሪት ቁጥጥር ለማድረግ እጠቀማለሁ።",

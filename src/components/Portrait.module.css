@@ -1,0 +1,49 @@
+.image,
+.abstract {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.abstract svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.trace {
+  stroke-dasharray: 6 8;
+  animation: trace 12s linear infinite;
+}
+
+.ring {
+  transform-origin: center;
+  animation: ring 18s linear infinite;
+}
+
+@keyframes trace {
+  to {
+    stroke-dashoffset: -140;
+  }
+}
+
+@keyframes ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace,
+  .ring {
+    animation: none;
+  }
+}

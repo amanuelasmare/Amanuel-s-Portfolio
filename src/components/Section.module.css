@@ -29,6 +29,10 @@
   max-width: 72ch;
 }
 
+.wideBody {
+  max-width: none;
+}
+
 @media (max-width: 40rem) {
   .title {
     font-size: var(--text-2xl);

@@ -7,10 +7,11 @@ type SectionProps = {
   children: ReactNode;
   id?: string;
   level?: 2 | 3;
+  wide?: boolean;
   className?: string;
 };
 
-export default function Section({ eyebrow, title, children, id, level = 2, className }: SectionProps) {
+export default function Section({ eyebrow, title, children, id, level = 2, wide = false, className }: SectionProps) {
   const headingId = useId();
   const Heading = level === 2 ? 'h2' : 'h3';
   const classes = [styles.section, className].filter(Boolean).join(' ');
@@ -23,7 +24,7 @@ export default function Section({ eyebrow, title, children, id, level = 2, class
           {title}
         </Heading>
       </header>
-      <div className={styles.body}>{children}</div>
+      <div className={[styles.body, wide ? styles.wideBody : ''].filter(Boolean).join(' ')}>{children}</div>
     </section>
   );
 }
