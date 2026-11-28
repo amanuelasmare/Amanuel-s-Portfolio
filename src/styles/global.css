@@ -1,0 +1,32 @@
+:root {
+  --color-navy: #0a1428;
+  --color-near-black: #050a14;
+  --color-electric-blue: #2563eb;
+  --color-cyan: #22d3ee;
+  --color-gold: #eab308;
+  --color-text: #e2e8f0;
+  --font-sans: 'Inter', 'Segoe UI', 'Noto Sans Ethiopic', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-sans);
+  background-color: var(--color-near-black);
+  color: var(--color-text);
+}
+
+#root {
+  min-height: 100vh;
+}
