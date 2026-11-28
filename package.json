@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "postbuild": "node scripts/inject-social-meta.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
