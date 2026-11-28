@@ -1,0 +1,109 @@
+/* Design tokens. Dark is the primary identity; light is the alternate. */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces and text */
+  --color-bg: #050a14;
+  --color-surface: #0a1428;
+  --color-surface-raised: #101d38;
+  --color-surface-sunken: #030711;
+  --color-border: #1e3255;
+  --color-border-strong: #2c4470;
+  --color-text: #e8eef7;
+  --color-text-muted: #a9b8d0;
+
+  /* Accents */
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-text: #60a5fa;
+  --color-accent-soft: rgba(37, 99, 235, 0.16);
+  --color-cyan: #22d3ee;
+  --color-gold: #eab308;
+  --color-on-accent: #ffffff;
+  --color-focus: #22d3ee;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', 'Noto Sans Ethiopic', 'Nyala', 'Ebrima', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.5rem;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-relaxed: 1.65;
+
+  /* Layout */
+  --content-max: 1200px;
+  --nav-height: 4rem;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces and text */
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #e9eef7;
+  --color-border: #c3cee0;
+  --color-border-strong: #8fa3c4;
+  --color-text: #0d1a2f;
+  --color-text-muted: #475569;
+
+  /* Accents */
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-accent-text: #1d4ed8;
+  --color-accent-soft: rgba(29, 78, 216, 0.08);
+  --color-cyan: #0e7490;
+  --color-gold: #8a6100;
+  --color-on-accent: #ffffff;
+  --color-focus: #1d4ed8;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.1);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.16);
+}
+
+/* Scales shared by both themes */
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-pill: 999px;
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-overlay: 1000;
+
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

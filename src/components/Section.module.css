@@ -1,0 +1,36 @@
+.section {
+  padding-block: var(--space-12);
+}
+
+.header {
+  margin-block-end: var(--space-8);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-block-end: var(--space-2);
+  color: var(--color-accent-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 24ch;
+  color: var(--color-text);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  max-width: 72ch;
+}
+
+@media (max-width: 40rem) {
+  .title {
+    font-size: var(--text-2xl);
+  }
+}
