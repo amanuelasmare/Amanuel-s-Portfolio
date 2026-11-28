@@ -7,7 +7,15 @@ export default function ProjectPreview({ project }: { project: Project }) {
   const name = t(project.nameKey) ?? '';
 
   if (project.screenshot) {
-    return <img className={styles.preview} src={project.screenshot} alt={t('project.preview.alt', { name }) ?? name} />;
+    return (
+      <img
+        className={styles.preview}
+        src={project.screenshot}
+        alt={t('project.preview.alt', { name }) ?? name}
+        width={480}
+        height={260}
+      />
+    );
   }
 
   return (

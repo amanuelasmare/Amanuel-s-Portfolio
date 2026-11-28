@@ -6,7 +6,15 @@ export default function Portrait() {
   const { t } = useTranslation();
 
   if (profile.portraitUrl) {
-    return <img className={styles.image} src={profile.portraitUrl} alt={t('hero.portrait.alt') ?? profile.name} />;
+    return (
+      <img
+        className={styles.image}
+        src={profile.portraitUrl}
+        alt={t('hero.portrait.alt') ?? profile.name}
+        width={320}
+        height={320}
+      />
+    );
   }
 
   return (

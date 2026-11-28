@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import Reveal from './Reveal';
 import styles from './Section.module.css';
 
 type SectionProps = {
@@ -24,7 +25,9 @@ export default function Section({ eyebrow, title, children, id, level = 2, wide 
           {title}
         </Heading>
       </header>
-      <div className={[styles.body, wide ? styles.wideBody : ''].filter(Boolean).join(' ')}>{children}</div>
+      <div className={[styles.body, wide ? styles.wideBody : ''].filter(Boolean).join(' ')}>
+        <Reveal>{children}</Reveal>
+      </div>
     </section>
   );
 }

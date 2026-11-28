@@ -75,6 +75,11 @@ select {
 
 #root {
   min-height: 100vh;
+  transition: opacity 120ms var(--ease-standard);
+}
+
+[data-transition='true'] #root {
+  opacity: 0.97;
 }
 
 main:focus {

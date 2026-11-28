@@ -14,8 +14,7 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+  transition: transform var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard);
 }
 
 .button:disabled {
@@ -30,6 +29,7 @@
 
 .primary:hover:not(:disabled) {
   background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
 }
 
 .secondary {
@@ -41,6 +41,7 @@
 .secondary:hover:not(:disabled) {
   border-color: var(--color-accent-text);
   color: var(--color-accent-text);
+  transform: translateY(-1px);
 }
 
 .ghost {
@@ -50,6 +51,16 @@
 
 .ghost:hover:not(:disabled) {
   background-color: var(--color-accent-soft);
+  transform: translateY(-1px);
+}
+
+.button:focus-visible {
+  transform: translateY(-1px);
+}
+
+.button:active:not(:disabled) {
+  opacity: 0.9;
+  transform: none;
 }
 
 .small {

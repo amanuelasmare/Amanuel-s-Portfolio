@@ -37,9 +37,18 @@ export default function TerminalIdentity() {
   ];
 
   const total = lines.reduce((sum, line) => sum + line.value.length, 0);
-  const reducedMotion =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const [progress, setProgress] = useState(() => (reducedMotion ? total : 0));
+  const [reducedMotion, setReducedMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const [progress, setProgress] = useState(0);
+  const effectiveProgress = reducedMotion ? total : progress;
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleChange = () => setReducedMotion(query.matches);
+    query.addEventListener('change', handleChange);
+    return () => query.removeEventListener('change', handleChange);
+  }, []);
 
   useEffect(() => {
     if (reducedMotion || total === 0) {
@@ -51,7 +60,7 @@ export default function TerminalIdentity() {
     return () => window.clearInterval(timer);
   }, [reducedMotion, total]);
 
-  let remaining = progress;
+  let remaining = effectiveProgress;
   const typedValues = lines.map((line) => {
     const count = Math.max(0, Math.min(line.value.length, remaining));
     remaining -= line.value.length;

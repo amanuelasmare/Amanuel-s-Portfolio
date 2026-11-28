@@ -9,6 +9,7 @@ import {
 } from 'react';
 import am from '../locales/am.json';
 import en from '../locales/en.json';
+import { playViewTransition } from '../utils/viewTransition';
 
 export type Language = 'en' | 'am';
 type Dictionary = Record<string, string>;
@@ -72,6 +73,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language, t]);
 
   const setLanguage = useCallback((next: Language) => {
+    playViewTransition();
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {

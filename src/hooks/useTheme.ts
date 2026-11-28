@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { playViewTransition } from '../utils/viewTransition';
 
 export type Theme = 'dark' | 'light';
 
@@ -52,6 +53,7 @@ export function useTheme() {
   }, [savedTheme]);
 
   const setTheme = useCallback((next: Theme) => {
+    playViewTransition();
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
