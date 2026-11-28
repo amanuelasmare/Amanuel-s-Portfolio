@@ -5,7 +5,7 @@ import Panel from '../components/Panel';
 import Portrait from '../components/Portrait';
 import Tag from '../components/Tag';
 import TerminalIdentity from '../components/TerminalIdentity';
-import { profile, skillCategories } from '../data/content';
+import { profile, projects, skillCategories } from '../data/content';
 import { useTranslation } from '../i18n';
 import styles from './Hero.module.css';
 
@@ -29,7 +29,7 @@ export default function Hero() {
             <span className={styles.locationLabel}>{t('hero.locationLabel')}</span> {t(profile.locationKey)}
           </p>
           <div className={styles.actions}>
-            <Button href="#projects">{t('hero.cta.projects')}</Button>
+            {projects.length > 0 ? <Button href="#projects">{t('hero.cta.projects')}</Button> : null}
             <Button href="#contact" variant="secondary">
               {t('hero.cta.contactMe')}
             </Button>

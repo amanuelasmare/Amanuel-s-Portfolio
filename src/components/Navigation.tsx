@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { profile } from '../data/content';
+import { profile, projects } from '../data/content';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useTheme } from '../hooks/useTheme';
 import { useTranslation, type Language } from '../i18n';
 import Container from './Container';
 import styles from './Navigation.module.css';
 
-const items = [
+const allItems = [
   { id: 'home', labelKey: 'nav.home' },
   { id: 'about', labelKey: 'nav.about' },
   { id: 'projects', labelKey: 'nav.projects' },
@@ -17,6 +17,7 @@ const items = [
   { id: 'contact', labelKey: 'nav.contact' },
 ] as const;
 
+const items = allItems.filter((item) => !(item.id === 'projects' && projects.length === 0));
 const sectionIds = items.map((item) => item.id);
 
 export default function Navigation() {
