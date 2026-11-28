@@ -46,7 +46,7 @@
   "section.projects.eyebrow": "06 / WORK LOG",
   "section.projects.title": "Projects",
   "section.contact.eyebrow": "07 / CONNECT",
-  "section.contact.title": "Contact",
+  "section.contact.title": "Let's build something meaningful.",
 
   "about.panel.title": "Explore",
   "about.intro": "I am a Computer Science graduate and IT professional focused on building practical software solutions. My background in IT teaching and network administration combines software development knowledge, technical problem-solving and hands-on IT experience.",
@@ -89,6 +89,8 @@
   "experience.responsibility.schoolItNeeds": "Supporting the school's IT needs",
   "experience.responsibility.dataEncoding": "Data encoding",
   "experience.responsibility.conservation": "Conservation of Natural Resources",
+  "experience.responsibilities.label": "Responsibilities",
+  "experience.achievements.label": "Achievements",
   "experience.empty": "No experience listed.",
 
   "education.degree.bscComputerScience": "BSc Computer Science",
@@ -100,6 +102,8 @@
   "certificate.programmingFundamental": "Programming Fundamental",
   "certificate.androidDevelopment": "Android Development in My Hand",
   "certificates.issuerLabel": "Issuer",
+  "certificate.verify": "Verify certificate",
+  "certificate.verifyAria": "Verify {name} certificate in a new tab",
   "certificates.empty": "No certificates listed.",
 
   "project.dailyReport.name": "Daily Report Management System",
@@ -112,8 +116,12 @@
   "project.role.label": "Role",
   "project.empty": "No projects to show yet.",
 
-  "contact.description": "Reach out through the profiles below.",
-  "contact.emailUnavailable": "No email address is listed.",
+  "contact.description": "Reach out through the options below.",
+  "contact.locationLabel": "Location",
+  "contact.email": "Email",
+  "contact.emailAria": "Send an email to {email}",
+  "contact.cv": "Download CV",
+  "contact.cvAria": "Download CV as a PDF",
   "link.github": "GitHub",
   "link.linkedin": "LinkedIn",
   "aria.openGitHub": "Open GitHub profile in a new tab",
@@ -123,6 +131,7 @@
   "aria.toggleTheme": "Toggle colour theme",
   "aria.changeLanguage": "Change language",
   "aria.projectStatus": "Project status",
+  "aria.footerNavigation": "Footer navigation",
 
   "label.language.en": "English",
   "label.language.am": "Amharic",

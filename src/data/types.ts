@@ -14,8 +14,8 @@ export interface Profile {
   roleKeys: TranslationKey[];
   introKey: TranslationKey;
   links: Link[];
-  email: null;
-  cvUrl: null;
+  email: string | null;
+  cvAvailable: boolean;
   portraitUrl: string | null;
 }
 

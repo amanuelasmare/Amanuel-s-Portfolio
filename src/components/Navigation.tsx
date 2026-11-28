@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { profile, projects } from '../data/content';
+import { certificates, education, experiences, profile, projects, skillCategories } from '../data/content';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useTheme } from '../hooks/useTheme';
 import { useTranslation, type Language } from '../i18n';
@@ -17,7 +17,15 @@ const allItems = [
   { id: 'contact', labelKey: 'nav.contact' },
 ] as const;
 
-const items = allItems.filter((item) => !(item.id === 'projects' && projects.length === 0));
+const sectionPresence: Record<string, boolean> = {
+  projects: projects.length > 0,
+  experience: experiences.length > 0,
+  skills: skillCategories.length > 0,
+  education: education.length > 0,
+  certificates: certificates.length > 0,
+};
+
+const items = allItems.filter((item) => !(item.id in sectionPresence) || sectionPresence[item.id]);
 const sectionIds = items.map((item) => item.id);
 
 export default function Navigation() {

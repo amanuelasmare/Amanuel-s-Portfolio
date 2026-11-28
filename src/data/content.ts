@@ -29,7 +29,7 @@ export const profile: Profile = {
     },
   ],
   email: null,
-  cvUrl: null,
+  cvAvailable: false,
   portraitUrl: null,
 };
 

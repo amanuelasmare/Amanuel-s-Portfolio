@@ -46,7 +46,7 @@
   "section.projects.eyebrow": "06 / የስራ ምዝግብ",
   "section.projects.title": "ፕሮጀክቶች",
   "section.contact.eyebrow": "07 / ግንኙነት",
-  "section.contact.title": "ግንኙነት",
+  "section.contact.title": "አብረን ትርጉም ያለው ነገር እንገንባ።",
 
   "about.panel.title": "ያስሱ",
   "about.intro": "እኔ የኮምፒውተር ሳይንስ ተመራቂና ተግባራዊ የሶፍትዌር መፍትሄዎችን ለመገንባት የሚተኩር የአይቲ ባለሙያ ነኝ። በአይቲ ማስተማርና በኔትወርክ አስተዳደር ያለኝ ዳራ የሶፍትዌር ልማት እውቀትን፣ ቴክኒካዊ ችግር መፍታትንና ተግባራዊ የአይቲ ልምድን ያጣምራል።",
@@ -89,6 +89,8 @@
   "experience.responsibility.schoolItNeeds": "የትምህርት ቤቱን የአይቲ ፍላጎቶች መደገፍ",
   "experience.responsibility.dataEncoding": "ውሂብ ማስገባት",
   "experience.responsibility.conservation": "የተፈጥሮ ሀብት ጥበቃ",
+  "experience.responsibilities.label": "ኃላፊነቶች",
+  "experience.achievements.label": "ስኬቶች",
   "experience.empty": "የተዘረዘረ የስራ ልምድ የለም።",
 
   "education.degree.bscComputerScience": "ባችለር ኦፍ ሳይንስ በኮምፒውተር ሳይንስ",
@@ -100,6 +102,8 @@
   "certificate.programmingFundamental": "Programming Fundamental",
   "certificate.androidDevelopment": "Android Development in My Hand",
   "certificates.issuerLabel": "የሰጠው ተቋም",
+  "certificate.verify": "የምስክር ወረቀት አረጋግጥ",
+  "certificate.verifyAria": "የ {name} የምስክር ወረቀት በአዲስ ትር ያረጋግጡ",
   "certificates.empty": "የተዘረዘሩ የምስክር ወረቀቶች የሉም።",
 
   "project.dailyReport.name": "Daily Report Management System",
@@ -112,8 +116,12 @@
   "project.role.label": "ሚና",
   "project.empty": "ለማሳየት ፕሮጀክት የለም።",
 
-  "contact.description": "ከታች ባሉ መገለጫዎች ያግኙኝ።",
-  "contact.emailUnavailable": "የኢሜል አድራሻ አልተዘረዘረም።",
+  "contact.description": "ከታች ባሉ አማራጮች ያግኙኝ።",
+  "contact.locationLabel": "አድራሻ",
+  "contact.email": "ኢሜይል",
+  "contact.emailAria": "ኢሜይል ወደ {email} ይላኩ",
+  "contact.cv": "ሲቪውን ያውርዱ",
+  "contact.cvAria": "ሲቪውን እንደ ፒዲኤፍ ያውርዱ",
   "link.github": "GitHub",
   "link.linkedin": "LinkedIn",
   "aria.openGitHub": "የ GitHub መገለጫን በአዲስ ትር ይክፈቱ",
@@ -123,6 +131,7 @@
   "aria.toggleTheme": "የቀለም ጭብጥ ቀይር",
   "aria.changeLanguage": "ቋንቋ ቀይር",
   "aria.projectStatus": "የፕሮጀክት ሁኔታ",
+  "aria.footerNavigation": "የግርጌ ዳሰሳ",
 
   "label.language.en": "እንግሊዝኛ",
   "label.language.am": "አማርኛ",

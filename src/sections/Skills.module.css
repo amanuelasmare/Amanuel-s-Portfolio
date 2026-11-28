@@ -1,0 +1,103 @@
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.category {
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.category:nth-child(2) {
+  border-inline-start-color: var(--color-cyan);
+}
+
+.category:last-child {
+  border-style: dashed;
+  border-inline-start-color: var(--color-gold);
+  background-color: var(--color-surface-sunken);
+}
+
+.categoryTitle {
+  margin-block-end: var(--space-5);
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.skills {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.skill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-width: 0;
+  padding-block-end: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skill:last-child {
+  padding-block-end: 0;
+  border-bottom: 0;
+}
+
+.name {
+  min-width: 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.status svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+}
+
+.current .status {
+  border-style: solid;
+  color: var(--color-accent-text);
+}
+
+.learning .status {
+  border-style: dashed;
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+@media (min-width: 64rem) {
+  .category:nth-child(2) {
+    margin-block-start: var(--space-8);
+  }
+
+  .category:last-child {
+    margin-block-start: var(--space-16);
+  }
+}
