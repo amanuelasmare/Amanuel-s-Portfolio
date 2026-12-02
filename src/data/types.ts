@@ -74,6 +74,7 @@ export interface Project {
   technologies: string[];
   roleKey: TranslationKey | null;
   organisation?: string | null;
+  year?: number;
   summaryKey: TranslationKey;
   problemKey: TranslationKey;
   solutionKey: TranslationKey;
