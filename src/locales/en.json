@@ -19,7 +19,7 @@
   "profile.role.networkAdmin": "Network Administrator",
   "profile.role.computerScientist": "Computer Scientist",
 
-  "hero.kicker": "Full Stack Developer · Network Administrator · Computer Scientist",
+  "hero.kicker": "Software development · Network administration · IT support",
   "hero.cta.projects": "View projects",
   "hero.cta.contact": "Get in touch",
   "hero.locationLabel": "Based in",
@@ -30,6 +30,9 @@
   "hero.terminal.location": "$ location",
   "hero.terminal.stack": "$ stack",
   "hero.stack.title": "Core stack",
+  "hero.proof.current": "Currently",
+  "hero.proof.education": "Education",
+  "hero.proof.project": "Featured project",
   "hero.portrait.alt": "Portrait of Amanuel Asmare Tegegne",
   "hero.portrait.abstract": "Abstract technical visual",
 
@@ -120,6 +123,9 @@
   "contact.locationLabel": "Location",
   "contact.email": "Email",
   "contact.emailAria": "Send an email to {email}",
+  "contact.copyEmail": "Copy email",
+  "contact.copied": "Copied",
+  "contact.copyFailed": "Copy failed",
   "contact.cv": "Download CV",
   "contact.cvAria": "Download CV as a PDF",
   "link.github": "GitHub",

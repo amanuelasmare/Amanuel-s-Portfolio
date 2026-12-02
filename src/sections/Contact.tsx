@@ -1,4 +1,5 @@
 import Button from '../components/Button';
+import CopyEmailButton from '../components/CopyEmailButton';
 import Section from '../components/Section';
 import { profile } from '../data/content';
 import { useTranslation } from '../i18n';
@@ -6,6 +7,7 @@ import styles from './Contact.module.css';
 
 export default function Contact() {
   const { t } = useTranslation();
+  const availability = profile.availabilityKey ? t(profile.availabilityKey) : null;
 
   return (
     <Section
@@ -17,6 +19,7 @@ export default function Contact() {
       <div className={styles.grid}>
         <div className={styles.intro}>
           <p className={styles.description}>{t('contact.description')}</p>
+          {availability ? <p className={styles.availability}>{availability}</p> : null}
           <p className={styles.location}>
             <span className={styles.label}>{t('contact.locationLabel')}</span> {t(profile.locationKey)}
           </p>
@@ -36,13 +39,16 @@ export default function Contact() {
           ))}
 
           {profile.email ? (
-            <Button
-              href={`mailto:${profile.email}`}
-              variant="secondary"
-              aria-label={t('contact.emailAria', { email: profile.email }) ?? undefined}
-            >
-              {t('contact.email')}
-            </Button>
+            <>
+              <Button
+                href={`mailto:${profile.email}`}
+                variant="secondary"
+                aria-label={t('contact.emailAria', { email: profile.email }) ?? undefined}
+              >
+                {t('contact.email')}
+              </Button>
+              <CopyEmailButton email={profile.email} />
+            </>
           ) : null}
 
           {profile.cvAvailable ? (

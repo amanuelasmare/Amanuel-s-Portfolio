@@ -19,7 +19,7 @@
   "profile.role.networkAdmin": "የኔትወርክ አስተዳዳሪ",
   "profile.role.computerScientist": "የኮምፒውተር ሳይንስ ባለሙያ",
 
-  "hero.kicker": "የፉል ስታክ ገንቢ · የኔትወርክ አስተዳዳሪ · የኮምፒውተር ሳይንስ ባለሙያ",
+  "hero.kicker": "የሶፍትዌር ልማት · የኔትወርክ አስተዳደር · የአይቲ ድጋፍ",
   "hero.cta.projects": "ፕሮጀክቶችን ይመልከቱ",
   "hero.cta.contact": "ያነጋግሩኝ",
   "hero.locationLabel": "የሚገኘው",
@@ -30,6 +30,9 @@
   "hero.terminal.location": "$ location",
   "hero.terminal.stack": "$ stack",
   "hero.stack.title": "ዋና ቴክኖሎጂዎች",
+  "hero.proof.current": "በአሁኑ ጊዜ",
+  "hero.proof.education": "ትምህርት",
+  "hero.proof.project": "ተመራጭ ፕሮጀክት",
   "hero.portrait.alt": "የ Amanuel Asmare Tegegne ፎቶ",
   "hero.portrait.abstract": "ረቂቅ ቴክኒካዊ ምስል",
 
@@ -120,6 +123,9 @@
   "contact.locationLabel": "አድራሻ",
   "contact.email": "ኢሜይል",
   "contact.emailAria": "ኢሜይል ወደ {email} ይላኩ",
+  "contact.copyEmail": "ኢሜይል ቅዳ",
+  "contact.copied": "ተቀድቷል",
+  "contact.copyFailed": "መቅዳት አልተሳካም",
   "contact.cv": "ሲቪውን ያውርዱ",
   "contact.cvAria": "ሲቪውን እንደ ፒዲኤፍ ያውርዱ",
   "link.github": "GitHub",

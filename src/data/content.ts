@@ -31,6 +31,7 @@ export const profile: Profile = {
   email: null,
   cvAvailable: false,
   portraitUrl: null,
+  availabilityKey: null,
 };
 
 export const experiences: Experience[] = [

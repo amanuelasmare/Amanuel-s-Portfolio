@@ -17,6 +17,8 @@ export interface Profile {
   email: string | null;
   cvAvailable: boolean;
   portraitUrl: string | null;
+  /** Optional. Supply a translation key in content.ts only when the wording is confirmed. */
+  availabilityKey: TranslationKey | null;
 }
 
 export interface ExperienceDates {
