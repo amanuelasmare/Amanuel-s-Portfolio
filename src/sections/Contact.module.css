@@ -4,10 +4,11 @@
   min-width: 0;
   padding: var(--space-6);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   background:
     radial-gradient(circle at 100% 0, var(--color-accent-soft), transparent 55%),
     var(--color-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .intro {

@@ -9,6 +9,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + var(--space-4));
 }
 
 body {
@@ -44,6 +45,15 @@ h3,
 h4 {
   line-height: var(--leading-tight);
   text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 ul,

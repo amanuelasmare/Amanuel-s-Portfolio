@@ -1,5 +1,5 @@
 .hero {
-  padding-block: var(--space-12) var(--space-16);
+  padding-block: clamp(3rem, 7vw, 5rem) clamp(4rem, 9vw, 7rem);
 }
 
 .grid {
@@ -52,9 +52,9 @@
 .name {
   margin-block: var(--space-3);
   color: var(--color-text);
-  font-size: clamp(var(--text-3xl), 6vw, var(--text-4xl));
+  font-size: var(--text-display);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 
@@ -238,10 +238,6 @@
 }
 
 @media (min-width: 64rem) {
-  .hero {
-    padding-block: var(--space-16) var(--space-20);
-  }
-
   .grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: center;
