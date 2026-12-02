@@ -61,6 +61,17 @@ export default function Experience() {
                 <h3 className={styles.role}>{t(experience.roleKey)}</h3>
                 <p className={styles.organisation}>{experience.organisation}</p>
 
+                {experience.technologies && experience.technologies.length > 0 ? (
+                  <div className={styles.tech}>
+                    <p className={styles.label}>{t('experience.technologies.label')}</p>
+                    <ul className={styles.techTags}>
+                      {experience.technologies.map((technology) => (
+                        <li key={technology}>{technology}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
                 {experience.responsibilities.length > 0 ? (
                   <div className={styles.detail}>
                     <p className={styles.label}>{t('experience.responsibilities.label')}</p>

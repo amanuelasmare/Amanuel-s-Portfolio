@@ -44,6 +44,7 @@ export const experiences: Experience[] = [
       startKey: 'experience.date.networkAdmin.start',
       endKey: 'experience.date.present',
     },
+    technologies: ['Windows Server', 'Routers', 'Switches', 'Wireless access points'],
     responsibilities: [
       'experience.responsibility.networkConfiguration',
       'experience.responsibility.networkTroubleshooting',
@@ -147,6 +148,7 @@ export const projects: Project[] = [
     statusKey: 'project.status.underDevelopment',
     technologies: ['React', 'Node.js', 'Express.js', 'SQL'],
     roleKey: null,
+    organisation: null,
     summaryKey: 'project.dailyReport.summary',
     problemKey: 'project.dailyReport.problem',
     solutionKey: 'project.dailyReport.solution',

@@ -16,6 +16,9 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
+  const status = t(project.statusKey);
+  const role = project.roleKey ? t(project.roleKey) : null;
+  const summary = t(project.summaryKey);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -65,10 +68,22 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
       <div className={styles.sheet}>
         <header className={styles.header}>
           <div className={styles.headingGroup}>
-            <p className={styles.eyebrow}>{t('action.viewDetails')}</p>
+            <p className={styles.eyebrow}>{t('project.caseStudy')}</p>
             <h2 id={titleId} className={styles.title}>
               {t(project.nameKey)}
             </h2>
+            {status ? (
+              <span className={styles.statusBadge}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+                  <path
+                    d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                {status}
+              </span>
+            ) : null}
           </div>
           <Button onClick={onClose} variant="ghost" size="small" aria-label={t('action.close') ?? undefined}>
             <span className={styles.srOnly}>{t('action.close')}</span>
@@ -79,14 +94,30 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
         </header>
 
         <div className={styles.body}>
-          <p className={styles.statusLine}>
-            <span className={styles.label}>{t('project.status.label')}</span> {t(project.statusKey)}
-          </p>
+          <dl className={styles.facts}>
+            <div>
+              <dt>{t('project.status.label')}</dt>
+              <dd>{status}</dd>
+            </div>
+            {role ? (
+              <div>
+                <dt>{t('project.role.label')}</dt>
+                <dd>{role}</dd>
+              </div>
+            ) : null}
+            {project.organisation ? (
+              <div>
+                <dt>{t('project.organisation.label')}</dt>
+                <dd>{project.organisation}</dd>
+              </div>
+            ) : null}
+          </dl>
 
-          {project.roleKey ? (
-            <p className={styles.roleLine}>
-              <span className={styles.label}>{t('project.role.label')}</span> {t(project.roleKey)}
-            </p>
+          {summary ? (
+            <section className={styles.block}>
+              <h3 className={styles.blockTitle}>{t('project.overview.label')}</h3>
+              <p>{summary}</p>
+            </section>
           ) : null}
 
           <section className={styles.block}>

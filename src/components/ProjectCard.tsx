@@ -41,6 +41,11 @@ export default function ProjectCard({ project, featured = false, onOpen }: Proje
         </span>
 
         <h3 className={styles.title}>{t(project.nameKey)}</h3>
+        {project.organisation ? (
+          <p className={styles.organisation}>
+            <span className={styles.roleLabel}>{t('project.organisation.label')}</span> {project.organisation}
+          </p>
+        ) : null}
         <p className={styles.summary}>{t(project.summaryKey)}</p>
 
         <ul className={styles.tags}>

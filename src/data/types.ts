@@ -32,6 +32,8 @@ export interface Experience {
   organisation: string;
   roleKey: TranslationKey;
   dates?: ExperienceDates;
+  /** Only list tools and technologies that are explicitly confirmed for this role. */
+  technologies?: string[];
   responsibilities: TranslationKey[];
   achievements?: TranslationKey[];
 }
@@ -71,6 +73,7 @@ export interface Project {
   statusKey: TranslationKey;
   technologies: string[];
   roleKey: TranslationKey | null;
+  organisation?: string | null;
   summaryKey: TranslationKey;
   problemKey: TranslationKey;
   solutionKey: TranslationKey;
