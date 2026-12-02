@@ -162,7 +162,14 @@
   .list {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .controls {
+    flex-wrap: nowrap;
+    margin-block-start: 0;
+    padding-block-start: 0;
+    border-top: 0;
   }
 
   .link {
