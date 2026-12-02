@@ -12,6 +12,11 @@
   transform: translateY(-2px);
 }
 
+:global([data-recruiter='true']) .card:hover,
+:global([data-recruiter='true']) .card:focus-within {
+  transform: none;
+}
+
 .previewWrap {
   padding: var(--space-3);
   border-bottom: 1px solid var(--color-border);

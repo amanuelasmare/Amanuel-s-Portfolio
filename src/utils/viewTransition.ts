@@ -2,12 +2,16 @@ const ATTRIBUTE = 'transitioning';
 const DURATION_MS = 120;
 let timer: number | undefined;
 
-function reducedMotion(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function motionDisabled(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.dataset.recruiter === 'true')
+  );
 }
 
 export function playViewTransition(): void {
-  if (reducedMotion()) {
+  if (motionDisabled()) {
     return;
   }
 

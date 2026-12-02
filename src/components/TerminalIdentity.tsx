@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { profile, projects } from '../data/content';
 import { useTranslation } from '../i18n';
+import { useRecruiterMode } from '../preferences';
 import Panel from './Panel';
 import styles from './TerminalIdentity.module.css';
 
@@ -9,7 +10,7 @@ interface TerminalLine {
   value: string;
 }
 
-function TypedValue({ full, typed }: { full: string; typed: string }) {
+function TypedValue({ full, typed, showCursor }: { full: string; typed: string; showCursor: boolean }) {
   return (
     <span className={styles.valueCell}>
       <span className={styles.ghost} aria-hidden="true">
@@ -17,7 +18,7 @@ function TypedValue({ full, typed }: { full: string; typed: string }) {
       </span>
       <span className={styles.visible} aria-hidden="true">
         {typed}
-        <span className={styles.cursor} />
+        {showCursor ? <span className={styles.cursor} /> : null}
       </span>
       <span className={styles.srOnly}>{full}</span>
     </span>
@@ -26,6 +27,7 @@ function TypedValue({ full, typed }: { full: string; typed: string }) {
 
 export default function TerminalIdentity() {
   const { t } = useTranslation();
+  const { recruiterMode } = useRecruiterMode();
   const lines: TerminalLine[] = [
     { command: t('hero.terminal.whoami') ?? '', value: profile.name },
     {
@@ -41,7 +43,8 @@ export default function TerminalIdentity() {
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   const [progress, setProgress] = useState(0);
-  const effectiveProgress = reducedMotion ? total : progress;
+  const staticOutput = reducedMotion || recruiterMode;
+  const effectiveProgress = staticOutput ? total : progress;
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,14 +54,14 @@ export default function TerminalIdentity() {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || total === 0) {
+    if (staticOutput || total === 0) {
       return;
     }
     const timer = window.setInterval(() => {
       setProgress((current) => Math.min(current + 2, total));
     }, 36);
     return () => window.clearInterval(timer);
-  }, [reducedMotion, total]);
+  }, [staticOutput, total]);
 
   let remaining = effectiveProgress;
   const typedValues = lines.map((line) => {
@@ -73,7 +76,7 @@ export default function TerminalIdentity() {
         {lines.map((line, index) => (
           <p className={styles.line} key={line.command}>
             <span className={styles.command}>{line.command}</span>
-            <TypedValue full={line.value} typed={typedValues[index] ?? ''} />
+            <TypedValue full={line.value} typed={typedValues[index] ?? ''} showCursor={!staticOutput} />
           </p>
         ))}
       </div>

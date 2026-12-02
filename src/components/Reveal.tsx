@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRecruiterMode } from '../preferences';
 import styles from './Reveal.module.css';
 
 type RevealProps = {
@@ -16,9 +17,11 @@ function startsVisible(): boolean {
 export default function Reveal({ children, className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(startsVisible);
+  const { recruiterMode } = useRecruiterMode();
+  const shown = recruiterMode || visible;
 
   useEffect(() => {
-    if (visible) {
+    if (shown) {
       return;
     }
 
@@ -39,12 +42,12 @@ export default function Reveal({ children, className }: RevealProps) {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [visible]);
+  }, [shown]);
 
-  const classes = [styles.reveal, visible ? styles.visible : '', className].filter(Boolean).join(' ');
+  const classes = [styles.reveal, shown ? styles.visible : '', className].filter(Boolean).join(' ');
 
   return (
-    <div ref={ref} className={classes} data-visible={visible}>
+    <div ref={ref} className={[classes, 'reveal'].filter(Boolean).join(' ')} data-visible={shown}>
       {children}
     </div>
   );

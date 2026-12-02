@@ -7,15 +7,26 @@ import Tag from '../components/Tag';
 import TerminalIdentity from '../components/TerminalIdentity';
 import { profile, projects, skillCategories } from '../data/content';
 import { useTranslation } from '../i18n';
+import { useRecruiterMode } from '../preferences';
 import styles from './Hero.module.css';
 
 export default function Hero() {
   const { t, language } = useTranslation();
+  const { recruiterMode } = useRecruiterMode();
   const roles = profile.roleKeys.map((key) => t(key)).filter(Boolean);
+  const stackPanel = (
+    <Panel title={t('hero.stack.title') ?? ''} className={styles.stack}>
+      <div className={styles.tags}>
+        {skillCategories[0]?.skills.map((skill) => (
+          <Tag key={skill.id}>{skill.name}</Tag>
+        ))}
+      </div>
+    </Panel>
+  );
 
   return (
     <section id="home" className={styles.hero}>
-      <Container size="wide" className={styles.grid}>
+      <Container size="wide" className={[styles.grid, recruiterMode ? styles.recruiterGrid : ''].filter(Boolean).join(' ')}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>{t('hero.kicker')}</p>
           <h1 className={styles.name}>{profile.name}</h1>
@@ -46,36 +57,34 @@ export default function Hero() {
               </IconLink>
             ))}
           </div>
+
+          {recruiterMode ? <div className={styles.inlineStack}>{stackPanel}</div> : null}
         </div>
 
-        <div className={styles.visual}>
-          <svg
-            className={styles.connections}
-            viewBox="0 0 400 480"
-            preserveAspectRatio="none"
-            fill="none"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path className={styles.connection} d="M8 80C120 80 100 220 392 220" />
-            <path className={styles.connection} d="M8 400C140 400 120 300 392 300" />
-            <circle className={styles.node} cx="8" cy="80" r="4" />
-            <circle className={styles.node} cx="392" cy="220" r="4" />
-          </svg>
-          <div className={styles.portrait}>
-            <Portrait />
-          </div>
-          <div className={styles.terminal}>
-            <TerminalIdentity key={language} />
-          </div>
-          <Panel title={t('hero.stack.title') ?? ''} className={styles.stack}>
-            <div className={styles.tags}>
-              {skillCategories[0]?.skills.map((skill) => (
-                <Tag key={skill.id}>{skill.name}</Tag>
-              ))}
+        {recruiterMode ? null : (
+          <div className={styles.visual}>
+            <svg
+              className={styles.connections}
+              viewBox="0 0 400 480"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path className={styles.connection} d="M8 80C120 80 100 220 392 220" />
+              <path className={styles.connection} d="M8 400C140 400 120 300 392 300" />
+              <circle className={styles.node} cx="8" cy="80" r="4" />
+              <circle className={styles.node} cx="392" cy="220" r="4" />
+            </svg>
+            <div className={styles.portrait}>
+              <Portrait />
             </div>
-          </Panel>
-        </div>
+            <div className={styles.terminal}>
+              <TerminalIdentity key={language} />
+            </div>
+            {stackPanel}
+          </div>
+        )}
       </Container>
     </section>
   );

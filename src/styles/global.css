@@ -124,3 +124,17 @@ div[id] {
     scroll-behavior: auto !important;
   }
 }
+
+/* Recruiter Mode removes decoration and motion without changing the theme. */
+[data-recruiter='true'] {
+  scroll-behavior: auto;
+}
+
+[data-recruiter='true'] *,
+[data-recruiter='true'] *::before,
+[data-recruiter='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

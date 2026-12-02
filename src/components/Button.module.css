@@ -63,6 +63,11 @@
   transform: none;
 }
 
+:global([data-recruiter='true']) .button:hover,
+:global([data-recruiter='true']) .button:focus-visible {
+  transform: none;
+}
+
 .small {
   min-height: 2.25rem;
   padding: var(--space-1) var(--space-3);

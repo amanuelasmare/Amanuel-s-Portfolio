@@ -1,5 +1,6 @@
 import type { Project } from '../data/types';
 import { useTranslation } from '../i18n';
+import { useRecruiterMode } from '../preferences';
 import Button from './Button';
 import ProjectPreview from './ProjectPreview';
 import styles from './ProjectCard.module.css';
@@ -12,15 +13,20 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, featured = false, onOpen }: ProjectCardProps) {
   const { t } = useTranslation();
+  const { recruiterMode } = useRecruiterMode();
   const status = t(project.statusKey);
   const demo = project.links?.find((link) => link.id === 'demo');
   const source = project.links?.find((link) => link.id === 'source');
+  const showPreview = Boolean(project.screenshot) || !recruiterMode;
+  const featuredLayout = featured && showPreview;
 
   return (
-    <article className={[styles.card, featured ? styles.featured : ''].filter(Boolean).join(' ')}>
-      <div className={styles.previewWrap}>
-        <ProjectPreview project={project} />
-      </div>
+    <article className={[styles.card, featuredLayout ? styles.featured : ''].filter(Boolean).join(' ')}>
+      {showPreview ? (
+        <div className={styles.previewWrap}>
+          <ProjectPreview project={project} />
+        </div>
+      ) : null}
 
       <div className={styles.content}>
         <span
