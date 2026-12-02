@@ -38,6 +38,16 @@
         document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       })();
     </script>
+    <script>
+      // Apply the saved recruiter preference before first paint.
+      (function () {
+        try {
+          if (localStorage.getItem('portfolio-recruiter-mode') === 'on') {
+            document.documentElement.dataset.recruiter = 'true';
+          }
+        } catch (error) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

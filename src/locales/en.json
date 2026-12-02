@@ -132,11 +132,13 @@
   "aria.changeLanguage": "Change language",
   "aria.projectStatus": "Project status",
   "aria.footerNavigation": "Footer navigation",
+  "aria.toggleRecruiter": "Toggle recruiter mode",
 
   "label.language.en": "English",
   "label.language.am": "Amharic",
   "label.theme.dark": "Dark",
   "label.theme.light": "Light",
+  "label.recruiter": "Recruiter",
   "action.viewSource": "View Source Code",
   "action.viewDetails": "Project details",
   "action.close": "Close",

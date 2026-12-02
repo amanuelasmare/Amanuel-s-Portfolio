@@ -3,6 +3,7 @@ import { certificates, education, experiences, profile, projects, skillCategorie
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useTheme } from '../hooks/useTheme';
 import { useTranslation, type Language } from '../i18n';
+import { useRecruiterMode } from '../preferences';
 import Container from './Container';
 import styles from './Navigation.module.css';
 
@@ -31,6 +32,7 @@ const sectionIds = items.map((item) => item.id);
 export default function Navigation() {
   const { t, language, setLanguage } = useTranslation();
   const { theme, toggleTheme } = useTheme();
+  const { recruiterMode, toggleRecruiterMode } = useRecruiterMode();
   const active = useActiveSection(sectionIds);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -106,6 +108,15 @@ export default function Navigation() {
           </ul>
 
           <div className={styles.controls}>
+            <button
+              type="button"
+              className={styles.control}
+              onClick={toggleRecruiterMode}
+              aria-label={t('aria.toggleRecruiter') ?? undefined}
+              aria-pressed={recruiterMode}
+            >
+              {t('label.recruiter')}
+            </button>
             <button
               type="button"
               className={styles.control}

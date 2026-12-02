@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import SkipLink from './components/SkipLink';
 import { LanguageProvider } from './i18n';
+import { RecruiterModeProvider } from './preferences';
 import './styles/global.css';
 
 const rootElement = document.getElementById('root');
@@ -17,8 +18,10 @@ function shell(content: ReactNode) {
   return (
     <StrictMode>
       <LanguageProvider>
-        <SkipLink />
-        {content}
+        <RecruiterModeProvider>
+          <SkipLink />
+          {content}
+        </RecruiterModeProvider>
       </LanguageProvider>
     </StrictMode>
   );

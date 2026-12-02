@@ -132,11 +132,13 @@
   "aria.changeLanguage": "ቋንቋ ቀይር",
   "aria.projectStatus": "የፕሮጀክት ሁኔታ",
   "aria.footerNavigation": "የግርጌ ዳሰሳ",
+  "aria.toggleRecruiter": "የሪክሩተር ሁነታን ቀይር",
 
   "label.language.en": "እንግሊዝኛ",
   "label.language.am": "አማርኛ",
   "label.theme.dark": "ጨለማ",
   "label.theme.light": "ብሩህ",
+  "label.recruiter": "ሪክሩተር",
   "action.viewSource": "ምንጭ ኮድን ይመልከቱ",
   "action.viewDetails": "የፕሮጀክት ዝርዝሮች",
   "action.close": "ዝጋ",
