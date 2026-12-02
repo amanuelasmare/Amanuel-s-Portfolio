@@ -8,8 +8,7 @@
       name="description"
       content="Portfolio of Amanuel Asmare Tegegne, Full Stack Developer, Network Administrator and Computer Scientist."
     />
-    <meta name="theme-color" content="#050a14" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#050a14" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Amanuel Asmare Tegegne | Portfolio" />
     <meta
@@ -25,17 +24,68 @@
     />
     <!-- social-image-meta -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Amanuel Asmare Tegegne",
+        "jobTitle": "Full Stack Developer",
+        "description": "Full Stack Developer, Network Administrator and Computer Scientist based in Addis Ababa, Ethiopia.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Addis Ababa",
+          "addressCountry": "ET"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Kotebe University of Education"
+        },
+        "knowsAbout": [
+          "Web development",
+          "React",
+          "Node.js",
+          "Express.js",
+          "SQL",
+          "Network administration",
+          "IT support"
+        ],
+        "sameAs": [
+          "https://github.com/amanuelasmare",
+          "https://www.linkedin.com/in/amanuel-asmare/"
+        ]
+      }
+    </script>
     <script>
       // Apply the saved or system theme before first paint to avoid a flash.
       (function () {
+        var theme;
         try {
           var saved = localStorage.getItem('portfolio-theme');
           if (saved === 'dark' || saved === 'light') {
-            document.documentElement.dataset.theme = saved;
-            return;
+            theme = saved;
           }
         } catch (error) {}
-        document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (!theme) {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) {
+          themeColor.setAttribute('content', theme === 'light' ? '#f5f7fb' : '#050a14');
+        }
+      })();
+    </script>
+    <script>
+      // Apply the saved or system language before first paint.
+      (function () {
+        var language = '';
+        try {
+          language = localStorage.getItem('portfolio-language') || '';
+        } catch (error) {}
+        if (language !== 'en' && language !== 'am') {
+          language = (navigator.language || 'en').toLowerCase().indexOf('am') === 0 ? 'am' : 'en';
+        }
+        document.documentElement.lang = language;
       })();
     </script>
     <script>
@@ -51,11 +101,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=optional"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
+    <noscript>
+      <div style="max-width: 42rem; margin: 0 auto; padding: 3rem 1.5rem">
+        <h1 style="font-size: 1.75rem; line-height: 1.2">Amanuel Asmare Tegegne</h1>
+        <p lang="en" style="margin-block: 1rem">
+          Full Stack Developer, Network Administrator and Computer Scientist based in Addis Ababa, Ethiopia. This
+          portfolio needs JavaScript for the full interactive experience.
+        </p>
+        <p lang="am" style="margin-block: 1rem">
+          የፉል ስታክ ገንቢ፣ የኔትወርክ አስተዳዳሪ እና የኮምፒውተር ሳይንስ ባለሙያ፤ በአዲስ አበባ፣ ኢትዮጵያ። ይህ ፖርትፎሊዮ ሙሉ
+          ተግባራዊ ገጽታውን ለማሳየት JavaScript ይፈልጋል።
+        </p>
+        <p>
+          <a href="https://github.com/amanuelasmare">GitHub</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://www.linkedin.com/in/amanuel-asmare/">LinkedIn</a>
+        </p>
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

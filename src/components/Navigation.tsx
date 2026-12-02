@@ -121,19 +121,19 @@ export default function Navigation() {
               type="button"
               className={styles.control}
               onClick={toggleTheme}
-              aria-label={t('aria.toggleTheme') ?? undefined}
-              aria-pressed={theme === 'light'}
+              aria-label={t(theme === 'dark' ? 'aria.switchTheme.light' : 'aria.switchTheme.dark') ?? undefined}
+              title={t(theme === 'dark' ? 'aria.switchTheme.light' : 'aria.switchTheme.dark') ?? undefined}
             >
-              {t(theme === 'dark' ? 'label.theme.dark' : 'label.theme.light')}
+              {t(theme === 'dark' ? 'label.theme.light' : 'label.theme.dark')}
             </button>
             <button
               type="button"
               className={styles.control}
               onClick={changeLanguage}
-              aria-label={t('aria.changeLanguage') ?? undefined}
-              aria-pressed={language === 'am'}
+              aria-label={t(language === 'en' ? 'aria.switchLanguage.am' : 'aria.switchLanguage.en') ?? undefined}
+              title={t(language === 'en' ? 'aria.switchLanguage.am' : 'aria.switchLanguage.en') ?? undefined}
             >
-              {t(language === 'en' ? 'label.language.en' : 'label.language.am')}
+              {t(language === 'en' ? 'label.language.am' : 'label.language.en')}
             </button>
           </div>
         </nav>

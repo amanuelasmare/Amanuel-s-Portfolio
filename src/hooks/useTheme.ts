@@ -4,6 +4,10 @@ import { playViewTransition } from '../utils/viewTransition';
 export type Theme = 'dark' | 'light';
 
 const STORAGE_KEY = 'portfolio-theme';
+const THEME_COLORS: Record<Theme, string> = {
+  dark: '#050a14',
+  light: '#f5f7fb',
+};
 
 function isTheme(value: unknown): value is Theme {
   return value === 'dark' || value === 'light';
@@ -24,6 +28,7 @@ function systemTheme(): Theme {
 
 function applyTheme(theme: Theme): void {
   document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
 }
 
 export function useTheme() {

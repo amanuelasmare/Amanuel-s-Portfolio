@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useRecruiterMode } from '../preferences';
+import type { ReactNode } from 'react';
 import styles from './Reveal.module.css';
 
 type RevealProps = {
@@ -7,48 +6,10 @@ type RevealProps = {
   className?: string;
 };
 
-function startsVisible(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window))
-  );
-}
-
+/**
+ * Reveals content with a scroll-driven animation where supported.
+ * Content is visible by default, so it never depends on JavaScript to appear.
+ */
 export default function Reveal({ children, className }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(startsVisible);
-  const { recruiterMode } = useRecruiterMode();
-  const shown = recruiterMode || visible;
-
-  useEffect(() => {
-    if (shown) {
-      return;
-    }
-
-    const node = ref.current;
-    if (!node) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -32px 0px' },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [shown]);
-
-  const classes = [styles.reveal, shown ? styles.visible : '', className].filter(Boolean).join(' ');
-
-  return (
-    <div ref={ref} className={[classes, 'reveal'].filter(Boolean).join(' ')} data-visible={shown}>
-      {children}
-    </div>
-  );
+  return <div className={[styles.reveal, className].filter(Boolean).join(' ')}>{children}</div>;
 }
