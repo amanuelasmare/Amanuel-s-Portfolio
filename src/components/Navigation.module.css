@@ -17,6 +17,7 @@
 
 .brand {
   min-width: 0;
+  padding-block: var(--space-2);
   color: var(--color-text);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -132,7 +133,7 @@
   border: 0;
 }
 
-@media (max-width: 63.999rem) {
+@media (max-width: 67.999rem) {
   .navOpen {
     position: absolute;
     top: 100%;
@@ -148,7 +149,7 @@
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 68rem) {
   .menuButton {
     display: none;
   }
@@ -170,10 +171,6 @@
     margin-block-start: 0;
     padding-block-start: 0;
     border-top: 0;
-  }
-
-  .link {
-    padding-block: 0;
   }
 
   .active {
