@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://portfolio-kappa-blue-uo4klm2hv5.vercel.app/sitemap.xml
