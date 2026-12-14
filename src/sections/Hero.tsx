@@ -33,7 +33,7 @@ export default function Hero() {
   );
 
   return (
-    <section id="home" className={styles.hero}>
+    <section id="home" className={styles.hero} tabIndex={-1}>
       <Container size="wide" className={[styles.grid, recruiterMode ? styles.recruiterGrid : ''].filter(Boolean).join(' ')}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>{t('hero.kicker')}</p>

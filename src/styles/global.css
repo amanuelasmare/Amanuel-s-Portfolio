@@ -96,6 +96,10 @@ main:focus {
   outline: none;
 }
 
+section:focus {
+  outline: none;
+}
+
 .skip-link {
   position: absolute;
   top: var(--space-2);
@@ -147,4 +151,69 @@ div[id] {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+/* Print on white paper: keep content, drop navigation chrome and decoration. */
+@media print {
+  :root,
+  [data-theme='dark'],
+  [data-theme='light'] {
+    color-scheme: light;
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-raised: #ffffff;
+    --color-surface-sunken: #ffffff;
+    --color-border: #9ca3af;
+    --color-border-strong: #4b5563;
+    --color-text: #000000;
+    --color-text-muted: #1f2937;
+    --color-accent: #000000;
+    --color-accent-hover: #000000;
+    --color-accent-text: #000000;
+    --color-accent-soft: #f3f4f6;
+    --color-cyan: #000000;
+    --color-gold: #000000;
+    --color-on-accent: #ffffff;
+    --color-focus: #000000;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  #root > header,
+  .skip-link,
+  [class*='progress'] {
+    display: none !important;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  button {
+    border: 1px solid #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  article,
+  li,
+  tr {
+    break-inside: avoid;
+  }
 }

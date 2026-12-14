@@ -18,7 +18,7 @@ export default function Section({ eyebrow, title, children, id, level = 2, wide 
   const classes = [styles.section, className].filter(Boolean).join(' ');
 
   return (
-    <section className={classes} id={id} aria-labelledby={headingId}>
+    <section className={classes} id={id} tabIndex={-1} aria-labelledby={headingId}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>{eyebrow}</p>
         <Heading id={headingId} className={styles.title}>

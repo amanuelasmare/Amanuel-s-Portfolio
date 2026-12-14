@@ -17,7 +17,12 @@ export default function ProjectArchive() {
   return (
     <div className={styles.archive}>
       <h3 className={styles.title}>{t('archive.title')}</h3>
-      <div className={styles.scroll}>
+      <div
+        className={styles.scroll}
+        role="region"
+        aria-label={t('archive.title') ?? undefined}
+        tabIndex={0}
+      >
         <table className={styles.table}>
           <caption className={styles.caption}>{t('archive.caption')}</caption>
           <thead>
